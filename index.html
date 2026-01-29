@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click the Torch</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {  
+  background-color: #000000;  
+  font-family: Arial, sans-serif;  
+  text-align: center;  
+  color: #ab8f58;  
+}
+
+h1 { font-size: 3em; margin-top: 50px; }
+p { font-size: 1.5em; }
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>HI BABY</h1>
+<p>MINECRAFT TORCH OR WHAT?!?</p>
+
+<canvas id="fireworks"></canvas>
+
+<label class="container">
+  <div class="simple-text">Click me!</div>
+  <input id="torchToggle" type="checkbox">
+  <div class="checkmark"></div>
+
+  <div class="torch">
+    <div class="head">
+      <div class="face top"><div></div><div></div><div></div><div></div></div>
+      <div class="face left"><div></div><div></div><div></div><div></div></div>
+      <div class="face right"><div></div><div></div><div></div><div></div></div>
+    </div>
+    <div class="stick">
+      <div class="side side-left">
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="side side-right">
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+    </div>
+  </div>
+</label>
+
+<script>
+const checkbox = document.getElementById("torchToggle");
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let clicked = false; 
+
+function createFirework(x, y) {
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      dx: (Math.random() - 0.5) * 8,
+      dy: (Math.random() - 0.5) * 8,
+      life: 100
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.x += p.dx;
+    p.y += p.dy;
+    p.life--;
+    ctx.fillStyle = "pink";
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+checkbox.addEventListener("change", () => {
+  if (checkbox.checked && !clicked) {
+    clicked = true;
+
+    createFirework(window.innerWidth / 2, window.innerHeight / 2);
+
+    setTimeout(() => {
+      window.location.href = "page2.html";
+    }, 3000);
+  }
+});
+</script>
+
+</body>
+</html>

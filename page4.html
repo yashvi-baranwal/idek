@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Song</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #2b0307;
+  font-family: "Segoe UI", sans-serif;
+  color: #f5efeb;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 500;
+  font-size: 2.2em;
+  text-shadow: 0 0 12px rgba(245,239,235,0.6);
+}
+
+.playlists {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 40px;
+  max-width: 1000px;
+}
+
+.playlist {
+  border: 2px solid rgba(245,239,235,0.3);
+  border-radius: 20px;
+  overflow: hidden;
+  width: 260px;
+  box-shadow: 0 0 25px rgba(245,239,235,0.15);
+  transition: 0.3s;
+}
+
+.playlist:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 40px rgba(245,239,235,0.4), 0 0 60px rgba(245,239,235,0.25);
+}
+
+/* Song section */
+.song-box {
+  border: 2px solid rgba(245,239,235,0.4);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 0 30px rgba(245,239,235,0.3);
+  margin-bottom: 40px;
+  text-align: center;
+  max-width: 400px;
+}
+
+.next-btn-container {
+  margin-top: 20px;
+}
+
+.next-btn-container button {
+  padding: 14px 40px;
+  border-radius: 30px;
+  border: none;
+  background: #f5efeb;
+  color: #2b0307;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 20px rgba(245,239,235,0.4);
+}
+
+.next-btn-container button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px rgba(245,239,235,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Our Playlist<3 🎶
+(sorry i couldnt add the blend)</h1>
+
+<div class="playlists">
+  
+  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/081e3IKOsoQkeWWFzq3SQr?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<div class="song-box">
+  <h2>Our Song 💖</h2>
+
+  <!--"FLAWLESS" TRACK -->
+  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2Kt1XplPBQBsDKQDa6TssB?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+</div>
+
+<div class="next-btn-container">
+  <button onclick="goNext()">Next 💞</button>
+</div>
+
+<script>
+function goNext() {
+  window.location.href = "page5.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* Text box */
+.container {
+  max-width: 800px;
+  margin: 80px auto;
+  padding: 40px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 2.2em;
+  text-shadow: 0 0 10px white;
+}
+
+p {
+  font-size: 1.15em;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #f5efeb;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+  <h1>For You 💫</h1>
+
+  <p>
+    I don’t know how something so small turned into something so important.
+    You became my favorite person without even trying.And i hope yk that you have me as your safe space.
+  </p>
+
+  <p>
+    Every conversation with you feels like a memory I’ll want to keep forever.
+    You make ordinary days feel special just by being you.
+    This isn’t just a page. It’s a piece of how much you mean to me.
+    And I hope when you see this, you smile.
+    Ik we have our boards coming up and shit but it had been soooo damn long since we had a good day tgt, and I just wanted to do something for you, my love.
+    Ik the past 2 weeks have been messy asf but ig that's how healthy relationships are built.
+    I love you a lot, Sai.
+    And I hope you get that.
+  </p>
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+const colors = ["#9bbcff", "#ffffff", "#f7b2c4", "#b0b0b0"];
+let fireworks = [];
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.speed = Math.random() * 5 + 2;
+    this.angle = Math.random() * Math.PI * 2;
+    this.gravity = 0.05;
+    this.alpha = 1;
+    this.fade = Math.random() * 0.015 + 0.005;
+    this.color = color;
+    this.size = Math.random() * 3 + 2;
+  }
+
+  update() {
+    this.speed *= 0.98;
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed + this.gravity;
+    this.alpha -= this.fade;
+  }
+
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${hexToRgb(this.color)}, ${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.5;
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  const particles = [];
+  for (let i = 0; i < 80; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+  fireworks.push(particles);
+}
+
+function animate() {
+  ctx.fillStyle = "rgba(0,0,0,0.25)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  fireworks.forEach((particles, i) => {
+    particles.forEach((p, index) => {
+      p.update();
+      p.draw();
+      if (p.alpha <= 0) particles.splice(index, 1);
+    });
+
+    if (particles.length === 0) fireworks.splice(i, 1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+function hexToRgb(hex) {
+  const bigint = parseInt(hex.slice(1), 16);
+  return `${(bigint>>16)&255},${(bigint>>8)&255},${bigint&255}`;
+}
+
+setInterval(createFirework, 900);
+animate();
+</script>
+
+</body>
+</html>

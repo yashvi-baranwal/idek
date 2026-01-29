@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Memories</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #2b0307;
+  font-family: "Segoe UI", sans-serif;
+  color: #f5efeb;
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: 500;
+  font-size: 2.2em;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(245,239,235,0.6);
+}
+
+.memories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.memory {
+  background: rgba(245,239,235,0.05);
+  border: 2px solid rgba(245,239,235,0.3);
+  border-radius: 20px;
+  padding: 22px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(245,239,235,0.1);
+  transition: 0.4s;
+  overflow: hidden;
+  position: relative;
+  backdrop-filter: blur(6px);
+}
+
+.memory::before {
+  content: "";
+  position: absolute;
+  top: -5px; left: -5px; right: -5px; bottom: -5px;
+  border-radius: 22px;
+  border: 1px solid rgba(245,239,235,0.2);
+  filter: blur(6px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.memory:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 40px rgba(245,239,235,0.4), 0 0 60px rgba(245,239,235,0.25);
+  border-color: rgba(245,239,235,0.5);
+}
+
+.memory h2 {
+  text-align: center;
+  margin: 0;
+  font-size: 1.15em;
+  color: #f5efeb;
+  text-shadow: 0 0 8px rgba(245,239,235,0.6);
+}
+
+.content {
+  max-height: 0;
+  opacity: 0;
+  transition: 0.6s ease;
+}
+
+.memory.open .content {
+  max-height: 600px;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+.content img {
+  width: 100%;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(245,239,235,0.25);
+  box-shadow: 0 0 20px rgba(245,239,235,0.3);
+}
+
+.caption {
+  font-size: 0.95em;
+  color: #f5efeb;
+  text-align: center;
+  opacity: 0.95;
+  text-shadow: 0 0 5px rgba(245,239,235,0.4);
+}
+
+.next-btn-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.next-btn-container button {
+  padding: 14px 40px;
+  border-radius: 30px;
+  border: none;
+  background: #f5efeb;
+  color: #2b0307;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 20px rgba(245,239,235,0.4);
+}
+
+.next-btn-container button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 35px rgba(245,239,235,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<h1>Our Memories✨</h1>
+
+<div class="memories">
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 12 December, 2025</h2>
+    <div class="content">
+      <img src="imagess/ilyb.png">
+      <div class="caption">The first time you said "ily" and u meant it.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 2 january, 2026</h2>
+    <div class="content">
+      <img src="imagess/cute.png">
+      <div class="caption">You didn’t even try to be sweet. You just were.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 1 january, 2026</h2>
+    <div class="content">
+      <img src="imagess/pssesive.png">
+      <div class="caption">your first time acting possesive,lol.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 12 December, 2025</h2>
+    <div class="content">
+      <img src="imagess/clingy1.png">
+      <div class="caption">clingy part1 (cuteee omgg).</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 09 December, 2025</h2>
+    <div class="content">
+      <img src="imagess/screenshot2291.png">
+      <div class="caption">The day we started to talk again.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 05 january, 2026</h2>
+    <div class="content">
+      <img src="imagess/cp2.png">
+      <div class="caption">clingy AND possesive...(ong ily)</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 16 january, 2026</h2>
+    <div class="content">
+      <img src="imagess/bday.png">
+      <div class="caption">You sent me something so sweet I couldn't forget.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 13 january, 2025</h2>
+    <div class="content">
+      <img src="imagess/fnlol.png">
+      <div class="caption">first "fun" night omgg, lol.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 Multiple dates</h2>
+    <div class="content">
+      <img src="imagess/my name.png">
+      <div class="caption">You make me love my name.</div>
+    </div>
+  </div>
+
+  <div class="memory" onclick="toggle(this)">
+    <h2>📅 17 january, 2026</h2>
+    <div class="content">
+      <img src="imagess/lastnight.png">
+      <div class="caption">Our last "fun" night ughh.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="next-btn-container">
+  <button onclick="goNext()">Next 💞</button>
+</div>
+
+<script>
+function toggle(box) {
+  box.classList.toggle("open");
+}
+
+function goNext() {
+  window.location.href = "page4.html";
+}
+</script>
+
+</body>
+</html>
